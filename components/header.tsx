@@ -6,9 +6,14 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
+import { fetchMovieGenres, fetchShowGenres } from "@/services/api";
+import { GenreType } from "@/types/types";
 import Link from "next/link";
 
-const Header = () => {
+const Header = async () => {
+  const movieGenres: GenreType[] = await fetchMovieGenres();
+  const showsGenres: GenreType[] = await fetchShowGenres();
+
   return (
     <header className="max-w-6xl mx-auto flex justify-between items-center shadow-sm px-4 py-2 rounded-b-md">
       <Link href={"./"} className="font-bold text-zinc-700 text-2xl">
@@ -20,32 +25,31 @@ const Header = () => {
             <NavigationMenuItem>
               <NavigationMenuTrigger>Movies</NavigationMenuTrigger>
               <NavigationMenuContent>
-                <ul className="grid w-[150px] gap-4">
-                  <li>
-                    <NavigationMenuLink>
-                      <Link href={"/"}>Action</Link>
+                <ul className="w-40 gap-4">
+                  {movieGenres.map((genre) => (
+                    <NavigationMenuLink
+                      key={genre.id}
+                      href={`/movies/${genre.id}`}
+                    >
+                      {genre.name}
                     </NavigationMenuLink>
-                    <NavigationMenuLink>
-                      <Link href={"/"}>Drama</Link>
-                    </NavigationMenuLink>
-                  </li>
+                  ))}
                 </ul>
               </NavigationMenuContent>
             </NavigationMenuItem>
             <NavigationMenuItem>
               <NavigationMenuTrigger>TV Shows</NavigationMenuTrigger>
               <NavigationMenuContent>
-                <ul className="grid w-[150px] gap-4">
+                <ul className="grid w-40 gap-4">
                   <li>
-                    <NavigationMenuLink>
-                      <Link href={"/"}>Action & Adventure</Link>
-                    </NavigationMenuLink>
-                    <NavigationMenuLink>
-                      <Link href={"/"}>Animation</Link>
-                    </NavigationMenuLink>
-                    <NavigationMenuLink>
-                      <Link href={"/"}>Drama</Link>
-                    </NavigationMenuLink>
+                    {showsGenres.map((genre) => (
+                      <NavigationMenuLink
+                        key={genre.id}
+                        href={`/shows/${genre.id}`}
+                      >
+                        {genre.name}
+                      </NavigationMenuLink>
+                    ))}
                   </li>
                 </ul>
               </NavigationMenuContent>
