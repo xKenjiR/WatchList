@@ -46,3 +46,23 @@ export const fetchShows = async () => {
   const data = await res.json();
   return data.results;
 };
+
+export const fetchMovie = async (id: string) => {
+  const detailRes = await fetch(`${TMDB_CONFIG.BASE_URL}/movie/${id}`, {
+    method: "GET",
+    headers: TMDB_CONFIG.headers,
+  });
+  if (!detailRes.ok)
+    throw new Error(`Failed to fetch movie details with id: ${id}.`);
+  const detailData = await detailRes.json();
+
+  const castRes = await fetch(`${TMDB_CONFIG.BASE_URL}/movie/${id}/credits`, {
+    method: "GET",
+    headers: TMDB_CONFIG.headers,
+  });
+  if (!castRes.ok)
+    throw new Error(`Failed to fetch movie casts with id: ${id}.`);
+  const castData = await castRes.json();
+
+  return { ...detailData, cast: castData.cast };
+};

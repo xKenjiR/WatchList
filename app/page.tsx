@@ -1,3 +1,5 @@
+import MovieCard from "@/components/movie-card";
+import ShowCard from "@/components/show-card";
 import {
   Carousel,
   CarouselContent,
@@ -19,13 +21,7 @@ const Home = async () => {
           <CarouselContent>
             {movies.map((movie) => (
               <CarouselItem key={movie.id} className="md:basis-1/5">
-                <Image
-                  src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
-                  alt=""
-                  width={200}
-                  height={200}
-                  className="h-80 object-cover"
-                />
+                <MovieCard movie={movie} />
               </CarouselItem>
             ))}
           </CarouselContent>
@@ -33,17 +29,11 @@ const Home = async () => {
       </section>
       <section className="pt-5 space-y-2">
         <h2 className="text-xl font-medium">TV Shows</h2>
-        <Carousel opts={{ align: "start" }} className="w-full">
+        <Carousel opts={{ dragFree: true }} className="w-full">
           <CarouselContent>
             {shows.map((show) => (
               <CarouselItem key={show.id} className="md:basis-1/5">
-                <Image
-                  src={`https://image.tmdb.org/t/p/w500${show.poster_path}`}
-                  alt=""
-                  width={200}
-                  height={200}
-                  className="h-80 object-cover"
-                />
+                <ShowCard show={show} />
               </CarouselItem>
             ))}
           </CarouselContent>
