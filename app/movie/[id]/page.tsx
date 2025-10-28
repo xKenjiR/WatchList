@@ -80,7 +80,11 @@ const MovieDetails = async ({
         </section>
         <section className="space-y-1">
           <h3 className="font-bold text-zinc-700 text-xl">Casts</h3>
-          <Casts casts={movie.cast} />
+          {movie.cast.length > 0 ? (
+            <Casts casts={movie.cast} />
+          ) : (
+            <h2 className="text-sm text-zinc-500">No cast info</h2>
+          )}
         </section>
       </div>
     </main>
