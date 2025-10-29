@@ -1,12 +1,5 @@
-import MovieCard from "@/components/movie-card";
 import MovieCarousel from "@/components/movie-carousel";
-import ShowCard from "@/components/show-card";
 import ShowCarousel from "@/components/show-carousel";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-} from "@/components/ui/carousel";
 import { fetchMovies, fetchShows } from "@/services/api";
 import { MovieType, ShowType } from "@/types/types";
 import Link from "next/link";
