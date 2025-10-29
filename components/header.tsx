@@ -41,7 +41,7 @@ const Header = async () => {
             </NavigationMenuItem>
             <NavigationMenuItem>
               <NavigationMenuTrigger>
-                <Link href={"/show"}>TV Shows</Link>
+                <Link href={"/shows"}>TV Shows</Link>
               </NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="grid w-40 gap-4">

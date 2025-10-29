@@ -18,7 +18,7 @@ const Home = async () => {
       </section>
       <section className="pt-5 space-y-2">
         <h2 className="text-xl font-medium">
-          <Link href={"/show"}>TV Shows</Link>
+          <Link href={"/shows"}>TV Shows</Link>
         </h2>
         <ShowCarousel shows={shows} />
       </section>
