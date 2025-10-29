@@ -15,7 +15,7 @@ const Header = async () => {
   const showsGenres: GenreType[] = await fetchShowGenres();
 
   return (
-    <header className="max-w-6xl mx-auto flex justify-between items-center shadow-sm px-4 py-2 rounded-b-md">
+    <header className="max-w-6xl mx-auto flex justify-between items-center shadow-sm px-4 py-2">
       <Link href={"/"} className="font-bold text-zinc-700 text-2xl">
         MovLogo
       </Link>
@@ -23,7 +23,9 @@ const Header = async () => {
         <NavigationMenu>
           <NavigationMenuList className="flex-wrap">
             <NavigationMenuItem>
-              <NavigationMenuTrigger>Movies</NavigationMenuTrigger>
+              <NavigationMenuTrigger>
+                <Link href={"/movie"}>Movies</Link>
+              </NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="w-40 gap-4">
                   {movieGenres.map((genre) => (

@@ -18,7 +18,6 @@ export type MovieType = {
   genres: GenreType[];
   genre_ids: number[];
   poster_path: string;
-  // backdrop_path: string;
   vote_average: number;
   cast: CastType[];
 };
@@ -34,7 +33,6 @@ export type ShowType = {
   genres: GenreType[];
   genre_ids: number[];
   poster_path: string;
-  // backdrop_path: string;
   vote_average: number;
   cast: CastType[];
 };

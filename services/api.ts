@@ -1,4 +1,5 @@
-export const TMDB_CONFIG = {
+"use server";
+const TMDB_CONFIG = {
   BASE_URL: "https://api.themoviedb.org/3",
   API_KEY: process.env.MOVIE_API_KEY,
   headers: {
@@ -33,6 +34,16 @@ export const fetchMovies = async () => {
     headers: TMDB_CONFIG.headers,
   });
   if (!res.ok) throw new Error("Failed to fetch movies.");
+  const data = await res.json();
+  return data.results;
+};
+
+export const fetchTypeMovies = async (type: string) => {
+  const res = await fetch(`${TMDB_CONFIG.BASE_URL}/movie/${type}`, {
+    method: "GET",
+    headers: TMDB_CONFIG.headers,
+  });
+  if (!res.ok) throw new Error(`Failed to fetch movies of type: ${type}.`);
   const data = await res.json();
   return data.results;
 };
