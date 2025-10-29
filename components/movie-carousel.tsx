@@ -10,8 +10,8 @@ const MovieCarousel = ({ movies }: { movies: MovieType[] }) => {
   return (
     <Carousel opts={{ dragFree: true }} className="w-full">
       <CarouselContent>
-        {movies.map((movie) => (
-          <CarouselItem key={movie.id} className="md:basis-1/5">
+        {movies.map((movie, index) => (
+          <CarouselItem key={index} className="md:basis-1/5">
             <MovieCard movie={movie} />
           </CarouselItem>
         ))}

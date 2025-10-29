@@ -48,6 +48,19 @@ export const fetchTypeMovies = async (type: string) => {
   return data.results;
 };
 
+export const fetchMoviesGenre = async (page: number, genre: string) => {
+  const res = await fetch(
+    `${TMDB_CONFIG.BASE_URL}/discover/movie?page=${page}&with_genres=${genre}`,
+    {
+      method: "GET",
+      headers: TMDB_CONFIG.headers,
+    }
+  );
+  if (!res.ok) throw new Error(`Failed to fetch movies genre: ${genre}.`);
+  const data = await res.json();
+  return data.results;
+};
+
 export const fetchShows = async () => {
   const res = await fetch(`${TMDB_CONFIG.BASE_URL}/discover/tv`, {
     method: "GET",

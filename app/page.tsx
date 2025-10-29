@@ -12,7 +12,7 @@ const Home = async () => {
     <main className="max-w-5xl mx-auto py-5">
       <section className="space-y-2">
         <h2 className="text-xl font-medium">
-          <Link href={"/movie"}>Movies</Link>
+          <Link href={"/movies"}>Movies</Link>
         </h2>
         <MovieCarousel movies={movies} />
       </section>

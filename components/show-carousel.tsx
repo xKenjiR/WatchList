@@ -10,8 +10,8 @@ const ShowCarousel = ({ shows }: { shows: ShowType[] }) => {
   return (
     <Carousel opts={{ dragFree: true }} className="w-full">
       <CarouselContent>
-        {shows.map((show) => (
-          <CarouselItem key={show.id} className="md:basis-1/5">
+        {shows.map((show, index) => (
+          <CarouselItem key={index} className="md:basis-1/5">
             <ShowCard show={show} />
           </CarouselItem>
         ))}

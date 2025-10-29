@@ -24,7 +24,7 @@ const Header = async () => {
           <NavigationMenuList className="flex-wrap">
             <NavigationMenuItem>
               <NavigationMenuTrigger>
-                <Link href={"/movie"}>Movies</Link>
+                <Link href={"/movies"}>Movies</Link>
               </NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="w-40 gap-4">
