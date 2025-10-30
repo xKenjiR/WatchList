@@ -1,9 +1,11 @@
 import Casts from "@/components/casts";
 import { Badge } from "@/components/ui/badge";
-import { fetchMovie } from "@/services/api";
-import { MovieType } from "@/types/types";
-import { Star, StarHalf } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { fetchMovie, fetchTrailer } from "@/services/api";
+import { MovieType, VideoType } from "@/types/types";
+import { Play, Star, StarHalf } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 const MovieDetails = async ({
   params,
@@ -12,6 +14,7 @@ const MovieDetails = async ({
 }) => {
   const { id } = await params;
   const movie: MovieType = await fetchMovie(id);
+  const trailers: VideoType[] = await fetchTrailer("movie", id);
 
   let rating = Math.round(movie.vote_average) / 2;
   let ratingHalf = false;
@@ -19,6 +22,10 @@ const MovieDetails = async ({
     ratingHalf = true;
     rating -= 0.5;
   }
+
+  const trailer: VideoType | undefined = trailers.find(
+    (trail) => trail.site === "YouTube" && trail.type === "Trailer"
+  );
 
   return (
     <main className="max-w-5xl mx-auto pt-5 flex gap-4">
@@ -76,6 +83,17 @@ const MovieDetails = async ({
               )}
             </div>
           </div>
+          {trailer && (
+            <Link
+              target="_blank"
+              href={`https://youtube.com/watch?v=${trailer.key}`}
+            >
+              <Button className="w-fit cursor-pointer" variant={"destructive"}>
+                <Play fill="white" />
+                Watch Trailer
+              </Button>
+            </Link>
+          )}
           <div className="flex gap-2">
             {movie.revenue > 0 && (
               <h3 className="font-medium text-sm text-zinc-800">

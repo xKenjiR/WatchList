@@ -156,3 +156,14 @@ export const fetchShow = async (id: string) => {
 
   return { ...detailData, cast: castData.cast };
 };
+
+export const fetchTrailer = async (type: "movie" | "tv", id: string) => {
+  const res = await fetch(`${TMDB_CONFIG.BASE_URL}/${type}/${id}/videos`, {
+    method: "GET",
+    headers: TMDB_CONFIG.headers,
+  });
+  if (!res.ok) throw new Error(`Failed to fetch movie trailer with id: ${id}.`);
+  const data = await res.json();
+
+  return data.results;
+};

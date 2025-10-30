@@ -41,3 +41,9 @@ export type ShowType = {
   status: string;
   media_type: "tv";
 };
+
+export type VideoType = {
+  site: string;
+  type: string;
+  key: string;
+};

@@ -1,13 +1,16 @@
 import Casts from "@/components/casts";
 import { Badge } from "@/components/ui/badge";
-import { fetchShow } from "@/services/api";
-import { ShowType } from "@/types/types";
-import { Star, StarHalf } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { fetchShow, fetchTrailer } from "@/services/api";
+import { ShowType, VideoType } from "@/types/types";
+import { Play, Star, StarHalf } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 const ShowDetails = async ({ params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params;
   const show: ShowType = await fetchShow(id);
+  const trailers: VideoType[] = await fetchTrailer("tv", id);
 
   let rating = Math.round(show.vote_average) / 2;
   let ratingHalf = false;
@@ -15,6 +18,10 @@ const ShowDetails = async ({ params }: { params: Promise<{ id: string }> }) => {
     ratingHalf = true;
     rating -= 0.5;
   }
+
+  const trailer: VideoType | undefined = trailers.find(
+    (trail) => trail.site === "YouTube" && trail.type === "Trailer"
+  );
 
   return (
     <main className="max-w-5xl mx-auto pt-5 flex gap-4">
@@ -77,6 +84,17 @@ const ShowDetails = async ({ params }: { params: Promise<{ id: string }> }) => {
               )}
             </div>
           </div>
+          {trailer && (
+            <Link
+              target="_blank"
+              href={`https://youtube.com/watch?v=${trailer.key}`}
+            >
+              <Button className="w-fit cursor-pointer" variant={"destructive"}>
+                <Play fill="white" />
+                Watch Trailer
+              </Button>
+            </Link>
+          )}
           <Badge
             variant={show.status === "Ended" ? "destructive" : "outline"}
             className="text-sm"
