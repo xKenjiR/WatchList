@@ -20,6 +20,7 @@ export type MovieType = {
   poster_path: string;
   vote_average: number;
   cast: CastType[];
+  media_type: "movie";
 };
 
 export type ShowType = {
@@ -35,4 +36,5 @@ export type ShowType = {
   poster_path: string;
   vote_average: number;
   cast: CastType[];
+  media_type: "tv";
 };

@@ -28,6 +28,16 @@ export const fetchShowGenres = async () => {
   return data.genres;
 };
 
+export const fetchTrending = async () => {
+  const res = await fetch(`${TMDB_CONFIG.BASE_URL}/trending/all/week`, {
+    method: "GET",
+    headers: TMDB_CONFIG.headers,
+  });
+  if (!res.ok) throw new Error("Failed to trending.");
+  const data = await res.json();
+  return data.results;
+};
+
 export const fetchMovies = async () => {
   const res = await fetch(`${TMDB_CONFIG.BASE_URL}/discover/movie`, {
     method: "GET",
