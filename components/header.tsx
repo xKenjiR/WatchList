@@ -18,7 +18,7 @@ const Header = async () => {
   return (
     <header className="max-w-6xl mx-auto flex justify-between items-center shadow-sm px-6 py-3">
       <Link href={"/"} className="font-bold text-zinc-700 text-2xl">
-        MovLogo
+        WatchList
       </Link>
       <SearchBar />
       <nav>

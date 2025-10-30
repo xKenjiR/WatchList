@@ -76,6 +76,24 @@ const MovieDetails = async ({
               )}
             </div>
           </div>
+          <div className="flex gap-2">
+            {movie.revenue > 0 && (
+              <h3 className="font-medium text-sm text-zinc-800">
+                Revenue: $
+                {movie.revenue > 1_000_000
+                  ? `${Math.round(movie.revenue / 1_000_000)}M`
+                  : `${Math.round(movie.revenue / 1_000)}K`}
+              </h3>
+            )}
+            {movie.budget > 0 && (
+              <h3 className="font-medium text-sm text-zinc-800">
+                Budget: $
+                {movie.budget > 1_000_000
+                  ? `${Math.round(movie.budget / 1_000_000)}M`
+                  : `${Math.round(movie.budget / 1_000)}K`}
+              </h3>
+            )}
+          </div>
           <p className="text-zinc-700">{movie.overview}</p>
         </section>
         <section className="space-y-1">

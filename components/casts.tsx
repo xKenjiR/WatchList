@@ -6,7 +6,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 
 const Casts = ({ casts }: { casts: CastType[] }) => {
   return (
-    <ScrollArea className="h-80 p-2 inset-shadow-sm rounded-md">
+    <ScrollArea className="h-80 p-2 bg-zinc-50 inset-shadow-sm rounded-md">
       <ul className="grid grid-cols-2 gap-2 items-center">
         {casts.map((cast) => (
           <li key={cast.name} className="flex gap-5">

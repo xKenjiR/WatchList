@@ -18,9 +18,9 @@ const TrendingCarousel = ({
         {trending.map((trend, index) => (
           <CarouselItem key={index} className="md:basis-1/5">
             {trend.media_type === "movie" ? (
-              <MovieCard movie={trend} />
+              <MovieCard movie={trend} badge />
             ) : (
-              trend.media_type === "tv" && <ShowCard show={trend} />
+              trend.media_type === "tv" && <ShowCard show={trend} badge />
             )}
           </CarouselItem>
         ))}

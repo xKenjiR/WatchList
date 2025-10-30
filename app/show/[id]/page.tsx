@@ -77,6 +77,12 @@ const ShowDetails = async ({ params }: { params: Promise<{ id: string }> }) => {
               )}
             </div>
           </div>
+          <Badge
+            variant={show.status === "Ended" ? "destructive" : "outline"}
+            className="text-sm"
+          >
+            {show.status}
+          </Badge>
           <p className="text-zinc-700">{show.overview}</p>
         </section>
         <section className="space-y-1">

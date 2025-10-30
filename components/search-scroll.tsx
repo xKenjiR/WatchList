@@ -38,12 +38,12 @@ const SearchScroll = ({
             {search.map((item, index) =>
               item.media_type === "movie" ? (
                 <li key={index}>
-                  <MovieCard movie={item} />
+                  <MovieCard movie={item} badge />
                 </li>
               ) : (
                 item.media_type === "tv" && (
                   <li key={index}>
-                    <ShowCard show={item} />
+                    <ShowCard show={item} badge />
                   </li>
                 )
               )

@@ -11,20 +11,20 @@ const Home = async () => {
   const shows: ShowType[] = await fetchShows();
 
   return (
-    <main className="max-w-5xl mx-auto py-5">
+    <main className="max-w-5xl mx-auto py-5 space-y-5">
       <section className="space-y-2">
         <h2 className="text-xl font-medium">
           <Link href={"/movies"}>Trending</Link>
         </h2>
         <TrendingCarousel trending={trending} />
       </section>
-      <section className="pt-5 space-y-2">
+      <section className="space-y-2">
         <h2 className="text-xl font-medium">
           <Link href={"/movies"}>Movies</Link>
         </h2>
         <MovieCarousel movies={movies} />
       </section>
-      <section className="pt-5 space-y-2">
+      <section className="space-y-2">
         <h2 className="text-xl font-medium">
           <Link href={"/shows"}>TV Shows</Link>
         </h2>
