@@ -2,40 +2,35 @@
 import { CastType } from "@/types/types";
 import Image from "next/image";
 import { useState } from "react";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 const Casts = ({ casts }: { casts: CastType[] }) => {
-  const [less, setLess] = useState(true);
-  const showMore = casts.length > 3;
-  if (less) {
-    casts = casts.slice(0, 3);
-  }
-
   return (
-    <ul className="grid grid-cols-2 gap-2 items-center">
-      {casts.map((cast) => (
-        <li key={cast.name} className="flex gap-2">
-          <Image
-            src={`https://image.tmdb.org/t/p/original/${cast.profile_path}`}
-            alt=""
-            width={80}
-            height={80}
-            className="aspect-square object-cover object-[0_-5px] rounded-full"
-          />
-          <div>
-            <h3 className="text-lg font-medium text-zinc-600">{cast.name}</h3>
-            <p className="text-sm text-zinc-500">{cast.character}</p>
-          </div>
-        </li>
-      ))}
-      {showMore && (
-        <li
-          onClick={() => setLess(!less)}
-          className="font-medium text-zinc-500 hover:text-zinc-700 cursor-pointer"
-        >
-          See {less ? "More" : "Less"}...
-        </li>
-      )}
-    </ul>
+    <ScrollArea className="h-80 p-2 inset-shadow-sm rounded-md">
+      <ul className="grid grid-cols-2 gap-2 items-center">
+        {casts.map((cast) => (
+          <li key={cast.name} className="flex gap-5">
+            {cast.profile_path ? (
+              <Image
+                src={`https://image.tmdb.org/t/p/original/${cast.profile_path}`}
+                alt=""
+                width={50}
+                height={50}
+                className="w-15 h-20 object-top object-cover rounded-sm shadow-sm"
+              />
+            ) : (
+              <div className="bg-zinc-700 text-white text-xl font-medium flex justify-center items-center w-15 h-20 rounded-sm">
+                {cast.name[0]}
+              </div>
+            )}
+            <div className="flex-1">
+              <h3 className="text-lg font-medium text-zinc-600">{cast.name}</h3>
+              <p className="text-sm text-zinc-500">{cast.character}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </ScrollArea>
   );
 };
 
