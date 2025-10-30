@@ -19,12 +19,16 @@ const MovieCard = ({ movie }: { movie: MovieType }) => {
         />
       ) : (
         <div
-          className="h-80 opacity-80 hover:opacity-100 flex items-center justify-center cursor-pointer transition-opacity"
+          className="h-80 opacity-80 hover:opacity-100 flex flex-col items-center justify-center cursor-pointer transition-opacity"
           onClick={() => router.push(`/movie/${movie.id}`)}
         >
           <h3 className="w-[75%] text-white font-medium text-center select-none">
-            {movie.title}
+            {movie.title}{" "}
+            {movie.release_date && `(${movie.release_date.split("-")[0]})`}
           </h3>
+          <h2 className="w-[75%] text-white font-medium text-center select-none">
+            Movie
+          </h2>
         </div>
       )}
     </div>

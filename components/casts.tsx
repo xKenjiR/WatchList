@@ -5,6 +5,7 @@ import { useState } from "react";
 
 const Casts = ({ casts }: { casts: CastType[] }) => {
   const [less, setLess] = useState(true);
+  const showMore = casts.length > 3;
   if (less) {
     casts = casts.slice(0, 3);
   }
@@ -26,12 +27,14 @@ const Casts = ({ casts }: { casts: CastType[] }) => {
           </div>
         </li>
       ))}
-      <li
-        onClick={() => setLess(!less)}
-        className="font-medium text-zinc-500 hover:text-zinc-700 cursor-pointer"
-      >
-        See {less ? "More" : "Less"}...
-      </li>
+      {showMore && (
+        <li
+          onClick={() => setLess(!less)}
+          className="font-medium text-zinc-500 hover:text-zinc-700 cursor-pointer"
+        >
+          See {less ? "More" : "Less"}...
+        </li>
+      )}
     </ul>
   );
 };

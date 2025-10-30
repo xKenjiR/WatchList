@@ -15,10 +15,12 @@ const MoviesGenreScroll = ({
 }) => {
   const [movies, setMovies] = useState<MovieType[]>(first);
   const [nextPage, setNextPage] = useState(2);
+  const [more, setMore] = useState(true);
   const [ref, inView] = useInView();
 
   const loadMovies = async () => {
     const mov = await fetchMoviesGenre(nextPage, genre);
+    if (mov.length < 1) setMore(false);
     setNextPage((page) => page + 1);
     setMovies((prev) => [...prev, ...mov]);
   };
@@ -36,7 +38,7 @@ const MoviesGenreScroll = ({
           </li>
         ))}
       </ul>
-      <Spinner ref={ref} className="size-8" />
+      {more && <Spinner ref={ref} className="size-8" />}
     </section>
   );
 };

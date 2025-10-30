@@ -9,6 +9,7 @@ import {
 import { fetchMovieGenres, fetchShowGenres } from "@/services/api";
 import { GenreType } from "@/types/types";
 import Link from "next/link";
+import SearchBar from "@/components/search-bar";
 
 const Header = async () => {
   const movieGenres: GenreType[] = await fetchMovieGenres();
@@ -19,6 +20,7 @@ const Header = async () => {
       <Link href={"/"} className="font-bold text-zinc-700 text-2xl">
         MovLogo
       </Link>
+      <SearchBar />
       <nav>
         <NavigationMenu>
           <NavigationMenuList className="flex-wrap">

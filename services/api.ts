@@ -38,6 +38,19 @@ export const fetchTrending = async () => {
   return data.results;
 };
 
+export const fetchSearch = async (page: number, search: string) => {
+  const res = await fetch(
+    `${TMDB_CONFIG.BASE_URL}/search/multi?page=${page}&query=${search}`,
+    {
+      method: "GET",
+      headers: TMDB_CONFIG.headers,
+    }
+  );
+  if (!res.ok) throw new Error(`Failed to fetch search with query: ${search}.`);
+  const data = await res.json();
+  return data.results;
+};
+
 export const fetchMovies = async () => {
   const res = await fetch(`${TMDB_CONFIG.BASE_URL}/discover/movie`, {
     method: "GET",

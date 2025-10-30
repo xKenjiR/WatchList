@@ -15,10 +15,12 @@ const ShowsGenreScroll = ({
 }) => {
   const [shows, setShows] = useState<ShowType[]>(first);
   const [nextPage, setNextPage] = useState(2);
+  const [more, setMore] = useState(true);
   const [ref, inView] = useInView();
 
   const loadShows = async () => {
     const show = await fetchShowsGenre(nextPage, genre);
+    if (show.length < 1) setMore(false);
     setNextPage((page) => page + 1);
     setShows((prev) => [...prev, ...show]);
   };
@@ -36,7 +38,7 @@ const ShowsGenreScroll = ({
           </li>
         ))}
       </ul>
-      <Spinner ref={ref} className="size-8" />
+      {more && <Spinner ref={ref} className="size-8" />}
     </section>
   );
 };
