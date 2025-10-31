@@ -1,8 +1,9 @@
 import Casts from "@/components/casts";
+import Reviews from "@/components/reviews";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { fetchMovie, fetchTrailer } from "@/services/api";
-import { MovieType, VideoType } from "@/types/types";
+import { fetchMovie, fetchDetails } from "@/services/api";
+import { MovieType, ReviewType, VideoType } from "@/types/types";
 import { Play, Star, StarHalf } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -14,7 +15,8 @@ const MovieDetails = async ({
 }) => {
   const { id } = await params;
   const movie: MovieType = await fetchMovie(id);
-  const trailers: VideoType[] = await fetchTrailer("movie", id);
+  const trailers: VideoType[] = await fetchDetails("movie", "videos", id);
+  const reviews: ReviewType[] = await fetchDetails("movie", "reviews", id);
 
   let rating = Math.round(movie.vote_average) / 2;
   let ratingHalf = false;
@@ -34,9 +36,10 @@ const MovieDetails = async ({
         alt=""
         width={400}
         height={200}
-        className="h-fit"
+        className="fixed h-fit"
       />
-      <div className="flex flex-col gap-4">
+      <div className="w-100"></div>
+      <div className="flex-1 flex flex-col gap-4">
         <section className="flex flex-col gap-2">
           <header>
             <h1 className="font-bold text-3xl">
@@ -120,6 +123,14 @@ const MovieDetails = async ({
             <Casts casts={movie.cast} />
           ) : (
             <h2 className="text-sm text-zinc-500">No cast info</h2>
+          )}
+        </section>
+        <section>
+          <h3 className="font-bold text-zinc-700 text-xl">Reviews</h3>
+          {reviews.length > 0 ? (
+            <Reviews reviews={reviews} />
+          ) : (
+            <h2 className="text-sm text-zinc-500">No reviews</h2>
           )}
         </section>
       </div>

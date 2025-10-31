@@ -1,8 +1,9 @@
 import Casts from "@/components/casts";
+import Reviews from "@/components/reviews";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { fetchShow, fetchTrailer } from "@/services/api";
-import { ShowType, VideoType } from "@/types/types";
+import { fetchShow, fetchDetails } from "@/services/api";
+import { ReviewType, ShowType, VideoType } from "@/types/types";
 import { Play, Star, StarHalf } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,7 +11,8 @@ import Link from "next/link";
 const ShowDetails = async ({ params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params;
   const show: ShowType = await fetchShow(id);
-  const trailers: VideoType[] = await fetchTrailer("tv", id);
+  const trailers: VideoType[] = await fetchDetails("tv", "videos", id);
+  const reviews: ReviewType[] = await fetchDetails("tv", "reviews", id);
 
   let rating = Math.round(show.vote_average) / 2;
   let ratingHalf = false;
@@ -30,9 +32,10 @@ const ShowDetails = async ({ params }: { params: Promise<{ id: string }> }) => {
         alt=""
         width={400}
         height={200}
-        className="h-fit"
+        className="fixed h-fit"
       />
-      <div className="flex flex-col gap-4">
+      <div className="w-100"></div>
+      <div className="flex-1 flex flex-col gap-4">
         <section className="flex flex-col gap-2">
           <header>
             <h1 className="font-bold text-3xl">
@@ -109,6 +112,14 @@ const ShowDetails = async ({ params }: { params: Promise<{ id: string }> }) => {
             <Casts casts={show.cast} />
           ) : (
             <h2 className="text-sm text-zinc-500">No cast info</h2>
+          )}
+        </section>
+        <section>
+          <h3 className="font-bold text-zinc-700 text-xl">Reviews</h3>
+          {reviews.length > 0 ? (
+            <Reviews reviews={reviews} />
+          ) : (
+            <h2 className="text-sm text-zinc-500">No reviews</h2>
           )}
         </section>
       </div>

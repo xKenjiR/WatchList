@@ -47,3 +47,13 @@ export type VideoType = {
   type: string;
   key: string;
 };
+
+export type ReviewType = {
+  author_details: {
+    name: string;
+    username: string;
+    avatar_path: string;
+    rating: number;
+  };
+  content: string;
+};
