@@ -31,7 +31,7 @@ const ShowCard = ({ show, badge }: { show: ShowType; badge?: Boolean }) => {
       )}
       {badge && (
         <Badge
-          className="absolute bottom-1 right-1 opacity-70"
+          className="absolute bottom-1 right-1 opacity-70 select-none"
           variant={"secondary"}
         >
           TV Show

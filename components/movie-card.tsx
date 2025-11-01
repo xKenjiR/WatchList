@@ -30,7 +30,9 @@ const MovieCard = ({ movie, badge }: { movie: MovieType; badge?: Boolean }) => {
         </div>
       )}
       {badge && (
-        <Badge className="absolute bottom-1 right-1 opacity-70">Movie</Badge>
+        <Badge className="absolute bottom-1 right-1 opacity-70 select-none">
+          Movie
+        </Badge>
       )}
     </div>
   );

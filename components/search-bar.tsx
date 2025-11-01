@@ -20,7 +20,7 @@ const SearchBar = () => {
 
   return (
     <form className="w-full max-w-xs" onSubmit={handleSubmit}>
-      <InputGroup>
+      <InputGroup className="bg-white/70 border-0">
         <InputGroupInput ref={ref} placeholder="Search..." />
         <InputGroupButton type="submit" className="mr-1 cursor-pointer">
           <Search />

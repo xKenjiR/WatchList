@@ -13,19 +13,17 @@ const Home = async () => {
   return (
     <main className="max-w-5xl mx-auto py-5 space-y-5">
       <section className="space-y-2">
-        <h2 className="text-xl font-medium">
-          <Link href={"/movies"}>Trending</Link>
-        </h2>
+        <h2 className="text-xl font-medium select-none">Trending</h2>
         <TrendingCarousel trending={trending} />
       </section>
       <section className="space-y-2">
-        <h2 className="text-xl font-medium">
+        <h2 className="text-xl font-medium text-zinc-700 hover:text-black transition-colors">
           <Link href={"/movies"}>Movies</Link>
         </h2>
         <MovieCarousel movies={movies} />
       </section>
       <section className="space-y-2">
-        <h2 className="text-xl font-medium">
+        <h2 className="text-xl font-medium text-zinc-700 hover:text-black transition-colors">
           <Link href={"/shows"}>TV Shows</Link>
         </h2>
         <ShowCarousel shows={shows} />

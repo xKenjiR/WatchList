@@ -16,8 +16,8 @@ const Header = async () => {
   const showsGenres: GenreType[] = await fetchShowGenres();
 
   return (
-    <header className="max-w-6xl mx-auto flex justify-between items-center shadow-sm px-6 py-3">
-      <Link href={"/"} className="font-bold text-zinc-700 text-2xl">
+    <header className="z-20 fixed w-full max-w-6xl top-2 left-[50%] -translate-x-[50%] flex justify-between items-center px-6 py-4 rounded-lg bg-black/50 backdrop-blur-sm">
+      <Link href={"/"} className="font-bold text-white text-2xl">
         WatchList
       </Link>
       <SearchBar />
