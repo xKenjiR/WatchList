@@ -1,10 +1,11 @@
 import Casts from "@/components/casts";
+import Rating from "@/components/rating";
 import Reviews from "@/components/reviews";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { fetchMovie, fetchDetails } from "@/services/api";
+import { fetchDetails, fetchMovie } from "@/services/api";
 import { MovieType, ReviewType, VideoType } from "@/types/types";
-import { Play, Star, StarHalf } from "lucide-react";
+import { Play } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -17,13 +18,6 @@ const MovieDetails = async ({
   const movie: MovieType = await fetchMovie(id);
   const trailers: VideoType[] = await fetchDetails("movie", "videos", id);
   const reviews: ReviewType[] = await fetchDetails("movie", "reviews", id);
-
-  let rating = Math.round(movie.vote_average) / 2;
-  let ratingHalf = false;
-  if (rating % 1 !== 0) {
-    ratingHalf = true;
-    rating -= 0.5;
-  }
 
   const trailer: VideoType | undefined = trailers.find(
     (trail) => trail.site === "YouTube" && trail.type === "Trailer"
@@ -62,30 +56,7 @@ const MovieDetails = async ({
               </Badge>
             ))}
           </div>
-          <div className="flex">
-            <div className="flex">
-              {Array.from({ length: 5 }, (v, k) => (
-                <Star key={k} fill="#ddd" strokeWidth={0} />
-              ))}
-            </div>
-            <div className="flex absolute">
-              {Array.from({ length: rating }, (v, k) => (
-                <Star
-                  key={k}
-                  fill="yellow"
-                  strokeWidth={0}
-                  className="drop-shadow-xs drop-shadow-zinc-400"
-                />
-              ))}
-              {ratingHalf && (
-                <StarHalf
-                  fill="yellow"
-                  strokeWidth={0}
-                  className="drop-shadow-xs drop-shadow-zinc-400"
-                />
-              )}
-            </div>
-          </div>
+          <Rating average={movie.vote_average} />
           {trailer && (
             <Link
               target="_blank"

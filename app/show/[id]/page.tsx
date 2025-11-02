@@ -1,4 +1,5 @@
 import Casts from "@/components/casts";
+import Rating from "@/components/rating";
 import Reviews from "@/components/reviews";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -63,30 +64,7 @@ const ShowDetails = async ({ params }: { params: Promise<{ id: string }> }) => {
               </Badge>
             ))}
           </div>
-          <div className="flex">
-            <div className="flex">
-              {Array.from({ length: 5 }, (v, k) => (
-                <Star key={k} fill="#ddd" strokeWidth={0} />
-              ))}
-            </div>
-            <div className="flex absolute">
-              {Array.from({ length: rating }, (v, k) => (
-                <Star
-                  key={k}
-                  fill="yellow"
-                  strokeWidth={0}
-                  className="drop-shadow-xs drop-shadow-zinc-400"
-                />
-              ))}
-              {ratingHalf && (
-                <StarHalf
-                  fill="yellow"
-                  strokeWidth={0}
-                  className="drop-shadow-xs drop-shadow-zinc-400"
-                />
-              )}
-            </div>
-          </div>
+          <Rating average={show.vote_average} />
           {trailer && (
             <Link
               target="_blank"
