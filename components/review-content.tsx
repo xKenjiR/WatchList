@@ -17,14 +17,14 @@ const ReviewContent = ({ content }: { content: string }) => {
   return (
     <div>
       <p
-        className={`${!more && "line-clamp-2"} text-sm text-zinc-600 italic`}
+        className={`${!more && "line-clamp-2"} text-sm text-zinc-800 italic`}
         ref={ref}
       >
         {content}
       </p>
       {show && (
         <p
-          className="text-xs text-zinc-400 hover:text-zinc-600 cursor-pointer transition-colors"
+          className="text-xs text-zinc-500 hover:text-zinc-700 cursor-pointer transition-colors"
           onClick={() => setMore((prev) => !prev)}
         >
           See {more ? "less" : "more"}...

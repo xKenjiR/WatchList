@@ -27,81 +27,89 @@ const ShowDetails = async ({ params }: { params: Promise<{ id: string }> }) => {
   );
 
   return (
-    <main className="max-w-5xl mx-auto pt-5 flex gap-4">
-      <Image
-        src={`https://image.tmdb.org/t/p/original/${show.poster_path}`}
-        alt=""
-        width={400}
-        height={200}
-        className="fixed h-fit"
-      />
-      <div className="w-100"></div>
-      <div className="flex-1 flex flex-col gap-4">
-        <section className="flex flex-col gap-2">
-          <header>
-            <h1 className="font-bold text-3xl">
-              {show.name} ({show.first_air_date?.split("-")[0]})
-            </h1>
-            {show.name !== show.original_name && (
-              <h2 className="font-medium text-xl text-zinc-700">
-                {show.original_name}
-              </h2>
-            )}
-            <h2 className="font-medium text-lg text-zinc-500">
-              {show.number_of_seasons > 1
-                ? `${show.number_of_seasons} Seasons (${show.number_of_episodes} Episodes)`
-                : `${show.number_of_episodes} Episodes`}
-            </h2>
-          </header>
-          <div className="flex gap-1">
-            {show.genres.map((show) => (
-              <Badge
-                key={show.id}
-                variant={"secondary"}
-                className="text-zinc-700 text-sm"
-              >
-                {show.name}
-              </Badge>
-            ))}
-          </div>
-          <Rating average={show.vote_average} />
-          {trailer && (
-            <Link
-              target="_blank"
-              href={`https://youtube.com/watch?v=${trailer.key}`}
-            >
-              <Button className="w-fit cursor-pointer" variant={"destructive"}>
-                <Play fill="white" />
-                Watch Trailer
-              </Button>
-            </Link>
-          )}
-          <Badge
-            variant={show.status === "Ended" ? "destructive" : "outline"}
-            className="text-sm"
-          >
-            {show.status}
-          </Badge>
-          <p className="text-zinc-700">{show.overview}</p>
-        </section>
-        <section className="space-y-1">
-          <h3 className="font-bold text-zinc-700 text-xl">Casts</h3>
-          {show.cast.length > 0 ? (
-            <Casts casts={show.cast} />
-          ) : (
-            <h2 className="text-sm text-zinc-500">No cast info</h2>
-          )}
-        </section>
-        <section>
-          <h3 className="font-bold text-zinc-700 text-xl">Reviews</h3>
-          {reviews.length > 0 ? (
-            <Reviews reviews={reviews} />
-          ) : (
-            <h2 className="text-sm text-zinc-500">No reviews</h2>
-          )}
-        </section>
+    <div>
+      <div className="fixed -z-1 top-0 w-full h-full bg-black">
+        <Image
+          src={`https://image.tmdb.org/t/p/w1920${show.backdrop_path}`}
+          alt=""
+          fill
+          className="object-cover object-top opacity-30"
+        />
       </div>
-    </main>
+      <main className="max-w-5xl mx-auto pt-5 flex gap-4">
+        <Image
+          src={`https://image.tmdb.org/t/p/original/${show.poster_path}`}
+          alt=""
+          width={400}
+          height={200}
+          className="h-fit"
+        />
+        <div className="flex-1 flex flex-col gap-4">
+          <section className="flex flex-col gap-2 p-2 rounded-lg bg-black/40 backdrop-blur-xs">
+            <header>
+              <h1 className="font-bold text-white text-3xl">
+                {show.name} ({show.first_air_date?.split("-")[0]})
+              </h1>
+              {show.name !== show.original_name && (
+                <h2 className="font-medium text-xl text-zinc-400">
+                  {show.original_name}
+                </h2>
+              )}
+              <h2 className="font-medium text-lg text-zinc-300">
+                {show.number_of_seasons > 1
+                  ? `${show.number_of_seasons} Seasons (${show.number_of_episodes} Episodes)`
+                  : `${show.number_of_episodes} Episodes`}
+              </h2>
+            </header>
+            <div className="flex gap-1">
+              {show.genres.map((show) => (
+                <Badge key={show.id} variant={"secondary"} className="text-sm">
+                  {show.name}
+                </Badge>
+              ))}
+            </div>
+            <Rating average={show.vote_average} />
+            {trailer && (
+              <Link
+                target="_blank"
+                href={`https://youtube.com/watch?v=${trailer.key}`}
+              >
+                <Button
+                  className="w-fit cursor-pointer"
+                  variant={"destructive"}
+                >
+                  <Play fill="white" />
+                  Watch Trailer
+                </Button>
+              </Link>
+            )}
+            <Badge
+              variant={show.status === "Ended" ? "destructive" : undefined}
+              className="text-sm"
+            >
+              {show.status}
+            </Badge>
+            <p className="text-zinc-300">{show.overview}</p>
+          </section>
+          <section className="space-y-1">
+            <h3 className="font-bold text-white text-xl">Casts</h3>
+            {show.cast.length > 0 ? (
+              <Casts casts={show.cast} />
+            ) : (
+              <h2 className="text-sm text-zinc-200">No cast info</h2>
+            )}
+          </section>
+          <section>
+            <h3 className="font-bold text-white text-xl">Reviews</h3>
+            {reviews.length > 0 ? (
+              <Reviews reviews={reviews} />
+            ) : (
+              <h2 className="text-sm text-zinc-200">No reviews</h2>
+            )}
+          </section>
+        </div>
+      </main>
+    </div>
   );
 };
 

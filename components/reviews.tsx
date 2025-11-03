@@ -8,8 +8,11 @@ const Reviews = ({ reviews }: { reviews: ReviewType[] }) => {
     <ul className="flex flex-col gap-2 py-2">
       {reviews.map((review, index) => {
         return (
-          <li key={index} className="shadow-sm p-2 rounded-md">
-            <div className="border-b py-2 mb-2 space-y-1">
+          <li
+            key={index}
+            className="shadow-sm bg-white p-2 rounded-md opacity-50 hover:opacity-90 transition-opacity"
+          >
+            <div className="border-b border-zinc-400 py-2 mb-2 space-y-1">
               <div className="flex items-center gap-1">
                 <Avatar>
                   <AvatarImage
