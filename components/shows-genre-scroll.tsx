@@ -38,7 +38,7 @@ const ShowsGenreScroll = ({
           </li>
         ))}
       </ul>
-      {more && <Spinner ref={ref} className="size-8" />}
+      {more && <Spinner ref={ref} color="white" className="size-8" />}
     </section>
   );
 };
